@@ -14,6 +14,7 @@
       <li><a href="/publications" {% if page.url == '/publications/' or page.url == '/publications' %}class="lion-nav-active"{% endif %}>Publications</a></li>
       <li><a href="/talks" {% if page.url == '/talks/' or page.url == '/talks' %}class="lion-nav-active"{% endif %}>Talks</a></li>
       <li><a href="/teaching" {% if page.url == '/teaching/' or page.url == '/teaching' %}class="lion-nav-active"{% endif %}>Teaching</a></li>
+      <li><a href="/contact" {% if page.url == '/contact/' or page.url == '/contact' %}class="lion-nav-active"{% endif %}>Contact</a></li>
       <li><a href="https://lionlabnlp.github.io/" target="_blank" rel="noopener" class="lion-nav-lablogo" aria-label="LION Lab">
         <img src="{{ '/assets/img/logos/lionlab-full-white.svg' | relative_url }}" alt="LION Lab">
       </a></li>
@@ -82,12 +83,15 @@
   }
 
   /* The shared stylesheet collapses to a hamburger at 768px, but this navbar —
-     a long wordmark, five links and the lab logo — needs about 1008px (the
-     wordmark is set in Bespoke Slab, which runs wider than Playfair did).
-     Between those two the row silently overflows and the lab logo is clipped
-     off the right edge, so collapse earlier here. Same declarations as the
-     shared mobile block, just at a wider breakpoint. */
-  @media (max-width: 1010px) {
+     a long wordmark, six links and the lab logo — needs 1040px (the wordmark is
+     set in Bespoke Slab, which runs wider than Playfair did). Between those two
+     the row silently overflows and the lab logo is clipped off the right edge,
+     so collapse earlier here. Same declarations as the shared mobile block,
+     just at a wider breakpoint.
+     Measured, not guessed: at 1039px the logo's right edge overshoots the
+     content column by 0.5px, at 1040px it lands on it. Adding or removing a
+     nav link moves this number — re-measure rather than nudging it. */
+  @media (max-width: 1039px) {
     .lion-menu-toggle { display: flex; }
 
     /* undo the desktop packing — the menu is a full-width stacked dropdown */
