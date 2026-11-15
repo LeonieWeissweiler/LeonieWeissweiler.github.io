@@ -1,8 +1,13 @@
 <style>
   /* ── Shared page layout & typography ── */
-  /* Kept byte-for-byte in sync with lion-lab/_includes/page-styles.html.
-     Jekyll can only read includes from one directory, so this file cannot
-     live in the submodule — if you edit it, edit it in both repos. */
+  /* A copy of lion-lab/_includes/page-styles.html. Jekyll can only read
+     includes from one directory, so this file cannot live in the submodule —
+     shared rules have to be edited in both repos.
+     Two deliberate differences, not drift:
+       * the lab's .hiring-banner and .lion-photo-frame blocks are left out,
+         since nothing on this site uses them;
+       * the --lion-caps-font fallback is Georgia, not Amasis MT Pro, which
+         this site does not bundle. */
   /* Bespoke Slab is used for all-caps labels via --lion-caps-font */
   /* All colours reference CSS variables from theme-*.css */
 
@@ -32,8 +37,8 @@
 
   .lion-section-label {
     font-family: var(--lion-caps-font, Georgia, serif);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    font-size: 1.25rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--lion-dark);
     margin-bottom: 2rem;
