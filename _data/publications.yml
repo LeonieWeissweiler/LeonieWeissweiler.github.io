@@ -1,8 +1,28 @@
-# Auto-generated from Google Scholar by bin/update_publications.py —
-# do not edit by hand; your changes will be overwritten on the next run.
+# Updated from Google Scholar by bin/update_publications.py.
+#
+# Hand-edits to authors, venue and url are kept: the script only adds
+# papers it has not seen, because Scholar's listing knows authors as
+# initials and has no link. Fix anything wrong here and it will stick.
 #
 # Source: https://scholar.google.com/citations?user=o4fK4n4AAAAJ
-# Last updated: 2026-09-19
+# Last updated: 2026-11-14
+
+- title: "I play of the cello: Evaluating Constructional Bleeding in Multilingual LLMs with CALQUE"
+  authors: "Toshiki Nakai, Yu-Yin Hsu, Marie-Catherine de Marneffe, Joakim Nivre, Jakob Prange, Nathan Schneider, Wesley Scivetti, Tiago Timponi Torrent, Leonie Weissweiler"
+  venue: "Preprint, arXiv:2611.10266"
+  year: "2026"
+  url: "https://arxiv.org/abs/2611.10266"
+
+- title: "Investigating Cross-lingual Grammatical Gender System Interactions in Bilingual Language Acquisition through Language Modeling"
+  authors: "Nikitas Theodoropoulos, Jaap Jumelet, Leonie Weissweiler, Arianna Bisazza"
+  venue: "Computational Psycholinguistics Meeting (CPL)"
+  year: "2026"
+
+- title: "BLiMPPI: Benchmark of Linguistic Minimal Pairs for Polarity Items"
+  authors: "Arzu Burcu Güven, Anna Rogers, Leonie Weissweiler, Joakim Nivre, Rob van der Goot"
+  venue: "Preprint, arXiv:2610.13607"
+  year: "2026"
+  url: "https://arxiv.org/abs/2610.13607"
 
 - title: "Language Models Learn Constructional Semantics, Not To Mention Syntax: Investigating LM Understanding of Paired-Focus Constructions"
   authors: "Wesley Scivetti, Ethan Gotlieb Wilcox, Nathan Schneider, Kanishka Misra, Leonie Weissweiler"

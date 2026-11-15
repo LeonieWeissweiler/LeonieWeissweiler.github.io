@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
-"""Regenerate _data/publications.yml from Leonie Weissweiler's Google Scholar profile.
+"""Update _data/publications.yml from Leonie Weissweiler's Google Scholar profile.
 
-Usage:  python3 bin/update_publications.py [--profile <scholar_user_id>]
+Usage:  python3 bin/update_publications.py [--profile <id>] [--refetch]
 
-The profile listing gives title / authors / venue / year, but truncates long
-author lists with "...". For those entries only, we fetch the per-paper detail
-page to recover the full list — a handful of extra requests, spaced out.
+The profile listing gives title / authors / venue / year, but abbreviates
+authors to initials ("W Scivetti") and truncates long lists and venues with
+an ellipsis. The full names and the paper link live only on the per-paper
+detail page.
 
-Scholar serves a CAPTCHA to datacenter IPs, so this may fail from CI. When it
-does, the script exits non-zero and leaves the existing YAML untouched rather
-than writing a half-empty list.
+Those detail pages are, as of November 2026, behind Google's bot check: they
+answer 200 with a "Verifying..." interstitial instead of the citation. So the
+listing alone can no longer produce a good entry, and this script is additive
+rather than regenerating from scratch:
+
+  * entries already in the YAML keep their authors and link, because what the
+    listing has to say about them is strictly worse than what is on file;
+  * only titles not yet in the YAML are looked up, so a working detail page is
+    needed once per paper rather than once per run;
+  * if that lookup is blocked, the new entry is still written from the listing
+    and the script exits non-zero naming it, so it is obvious which entries
+    need their authors and URL completed by hand.
+
+That means hand-edits to the YAML survive, unlike earlier versions of this
+script. --refetch opts out of all of it and rebuilds every entry from Scholar,
+which is only useful from a connection the detail pages answer properly.
 """
 import argparse
 import html
@@ -43,6 +57,12 @@ def fetch(url, tries=3):
             raise
         if "gs_captcha" in body or "/sorry/" in body:
             raise Blocked("Scholar served a CAPTCHA — this IP is rate-limited.")
+        # The bot check answers 200 with an interstitial rather than an error,
+        # so it has to be recognised by content or it reads as a valid page
+        # with no citation on it.
+        if "<title>Verifying..." in body or "sg_fe=scife" in body:
+            raise Blocked("Scholar served its 'Verifying...' bot check "
+                          "instead of the page.")
         if body.strip():
             return body
         time.sleep(2 + attempt * 3)
@@ -98,6 +118,13 @@ def enrich(entry):
                         r'<div class="gsc_oci_value">(.*?)</div>', page, re.S)
     info = {text(k).lower(): text(v) for k, v in fields}
 
+    # A citation page always carries these field/value rows. None of them means
+    # this is not a citation page, whatever it answered — treat that as blocked
+    # rather than quietly leaving the entry with the listing's initials.
+    if not info:
+        raise Blocked("Detail page carried no citation fields — Scholar is "
+                      "either blocking this request or has changed its markup.")
+
     if info.get("authors"):
         entry["authors"] = info["authors"]
     if "…" in entry["venue"] or "..." in entry["venue"]:
@@ -110,14 +137,74 @@ def enrich(entry):
         entry["url"] = html.unescape(link.group(1))
 
 
+def load_existing(path):
+    """Parse the YAML this script writes, keyed by normalised title.
+
+    Deliberately a small line reader rather than PyYAML: the file's shape is
+    fixed and this script has to run with nothing installed.
+    """
+    if not os.path.exists(path):
+        return {}
+    out, cur = {}, None
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            m = re.match(r'- (\w+): "(.*)"\s*$', line) or \
+                re.match(r'  (\w+): "(.*)"\s*$', line)
+            if not m:
+                continue
+            key, val = m.group(1), m.group(2).replace('\\"', '"').replace("\\\\", "\\")
+            if line.startswith("- "):
+                cur = {key: val}
+                out[norm_title(val)] = cur
+            elif cur is not None:
+                cur[key] = val
+    return out
+
+
+def norm_title(s):
+    """Match titles across runs despite punctuation or capitalisation drift."""
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def carry_over(entry, prev):
+    """Keep what is on file. Returns a note if the listing disagrees on venue.
+
+    Authors, venue and url are never overwritten: the listing abbreviates
+    authors, cuts long venues with an ellipsis, and has no link at all, so it
+    has nothing to contribute to an entry that already exists. Letting it win
+    on venue "because that one was not truncated" is what overwrote a curated
+    venue with Scholar's raw "arXiv preprint arXiv:..." string.
+
+    The year is the one field the listing is authoritative on, so it is taken.
+    A venue that has genuinely changed — a preprint reaching its venue — is
+    reported rather than applied, because only a human can tell that from
+    Scholar restating the same thing in uglier words.
+    """
+    listed_venue = entry.get("venue", "")
+    stored_venue = prev.get("venue", "")
+    entry["authors"] = prev.get("authors", entry["authors"])
+    entry["venue"] = stored_venue or listed_venue
+    if prev.get("url"):
+        entry["url"] = prev["url"]
+    entry["year"] = entry.get("year") or prev.get("year", "")
+
+    truncated = "…" in listed_venue or "..." in listed_venue
+    if listed_venue and stored_venue and not truncated and listed_venue != stored_venue:
+        return f"{entry['title'][:55]}\n        on file: {stored_venue}\n        Scholar: {listed_venue}"
+    return None
+
+
 def yaml_quote(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 def render(entries):
     lines = [
-        "# Auto-generated from Google Scholar by bin/update_publications.py —",
-        "# do not edit by hand; your changes will be overwritten on the next run.",
+        "# Updated from Google Scholar by bin/update_publications.py.",
+        "#",
+        "# Hand-edits to authors, venue and url are kept: the script only adds",
+        "# papers it has not seen, because Scholar's listing knows authors as",
+        "# initials and has no link. Fix anything wrong here and it will stick.",
         "#",
         "# Source: https://scholar.google.com/citations?user=" + PROFILE,
         f"# Last updated: {time.strftime('%Y-%m-%d')}",
@@ -137,20 +224,44 @@ def render(entries):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default=PROFILE)
+    ap.add_argument("--refetch", action="store_true",
+                    help="rebuild every entry from Scholar instead of keeping "
+                         "what is on file (needs working detail pages)")
     args = ap.parse_args()
+
+    existing = {} if args.refetch else load_existing(OUT)
 
     try:
         entries = scrape_profile(args.profile)
-        print(f"{len(entries)} publications; fetching detail pages", file=sys.stderr)
-        for i, e in enumerate(entries, 1):
-            print(f"  [{i}/{len(entries)}] {e['title'][:60]}", file=sys.stderr)
-            enrich(e)
-            time.sleep(3)
     except Blocked as exc:
         print(f"ERROR: {exc}\n"
               f"       {OUT} left unchanged. Re-run from a residential connection.",
               file=sys.stderr)
         return 1
+
+    new = [e for e in entries if norm_title(e["title"]) not in existing]
+    print(f"{len(entries)} publications on the profile, {len(new)} not yet on file",
+          file=sys.stderr)
+
+    incomplete, drift, blocked = [], [], None
+    for e in entries:
+        prev = existing.get(norm_title(e["title"]))
+        if prev:
+            note = carry_over(e, prev)
+            if note:
+                drift.append(note)
+            continue
+        if blocked:                      # stop hammering once it has said no
+            incomplete.append(e["title"])
+            continue
+        print(f"  new: {e['title'][:70]}", file=sys.stderr)
+        try:
+            enrich(e)
+        except Blocked as exc:
+            blocked = exc
+            incomplete.append(e["title"])
+            continue
+        time.sleep(3)
 
     # newest first; entries without a year (preprints) sort to the top
     entries.sort(key=lambda e: e["year"] or "9999", reverse=True)
@@ -160,6 +271,23 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(render(entries))
     print(f"wrote {OUT} ({len(entries)} entries)", file=sys.stderr)
+
+    if drift:
+        print(f"\nNOTE: Scholar lists a different venue for "
+              f"{len(drift)} entr{'y' if len(drift) == 1 else 'ies'}. Kept what is "
+              f"on file; edit the YAML if Scholar is right:", file=sys.stderr)
+        for d in drift:
+            print(f"    - {d}", file=sys.stderr)
+
+    if incomplete:
+        print(f"\nWARNING: {blocked}\n"
+              f"  {len(incomplete)} new entr{'y' if len(incomplete) == 1 else 'ies'} "
+              f"went in with the listing's abbreviated authors and no link.\n"
+              f"  Fill in authors and url by hand — they will be kept from now on:",
+              file=sys.stderr)
+        for t in incomplete:
+            print(f"    - {t}", file=sys.stderr)
+        return 1
     return 0
 
 
