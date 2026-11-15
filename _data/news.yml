@@ -6,6 +6,24 @@
 #
 # To add an item, copy a block and paste it at the TOP of the list.
 
+- date: "November 2026"
+  body: >-
+    Invited talk on <i>Computational Typology</i> in the
+    <a href="https://www.utn.de/en/departments/department-computer-science-artificial-intelligence/nlu/">Natural
+    Language Understanding group</a> at the University of Technology Nuremberg.
+
+- date: "November 2026"
+  body: >-
+    New preprint: <a href="https://arxiv.org/abs/2611.10266"><i>I play of the cello: Evaluating
+    Constructional Bleeding in Multilingual LLMs with CALQUE</i></a>, on whether LLMs overgeneralise
+    English constructional strategies to the other languages they are asked to work in.
+
+- date: "October 2026"
+  body: >-
+    New preprint: <a href="https://arxiv.org/abs/2610.13607"><i>BLiMPPI: Benchmark of Linguistic
+    Minimal Pairs for Polarity Items</i></a>, over 12,000 negative polarity item minimal pairs
+    across 33 languages.
+
 - date: "August 2026"
   body: >-
     I took part in the <a href="https://ml4chem2026.github.io/#program">career round table</a> at
@@ -14,11 +32,11 @@
 
 - date: "June 2026"
   body: >-
-    Invited talk on "Hybrid Human-LLM Corpus Construction and LLM Evaluation for the Caused-Motion Construction" at the <a href="https://fdhl.info/veranstaltungen/digital-humanities-open-garden/opengarden2026/">Digital Humanities Open Garden 2026</a>, hosted by the FDHL at the <a href="https://www.saw-leipzig.de/en">Saxon Academy of Sciences and Humanities in Leipzig</a>.
+    Invited talk on <i>Hybrid Human-LLM Corpus Construction and LLM Evaluation for the Caused-Motion Construction</i> at the <a href="https://fdhl.info/veranstaltungen/digital-humanities-open-garden/opengarden2026/">Digital Humanities Open Garden 2026</a>, hosted by the FDHL at the <a href="https://www.saw-leipzig.de/en">Saxon Academy of Sciences and Humanities in Leipzig</a>.
 
 - date: "June 2026"
   body: >-
-    Invited talk on "Expanding the Linguistic Evaluation of Language Models, or: What to do now that LMs are good" at the <a href="https://www.cl.uni-heidelberg.de/colloquium/">Heidelberg Colloquium on Computational Linguistics</a>, and at the <a href="https://www.h-its.org/">Heidelberg Institute for Theoretical Studies (HITS)</a>.
+    Invited talk on <i>Expanding the Linguistic Evaluation of Language Models, or: What to do now that LMs are good</i> at the <a href="https://www.cl.uni-heidelberg.de/colloquium/">Heidelberg Colloquium on Computational Linguistics</a>, and at the <a href="https://www.h-its.org/">Heidelberg Institute for Theoretical Studies (HITS)</a>.
 
 - date: "May 2026"
   body: >-
@@ -42,13 +60,13 @@
 
 - date: "March 2026"
   body: >-
-    Invited talk at Stockholm University on "Comprehensively Evaluating Language in Language
-    Models".
+    Invited talk at Stockholm University on <i>Comprehensively Evaluating Language in Language
+    Models</i>.
 
 - date: "February 2026"
   body: >-
-    Invited talk at Gothenburg University on "Comprehensively Evaluating Language in Language
-    Models".
+    Invited talk at Gothenburg University on <i>Comprehensively Evaluating Language in Language
+    Models</i>.
 
 - date: "January 2026"
   body: >-
@@ -58,12 +76,12 @@
 
 - date: "January 2026"
   body: >-
-    Online invited talk at the University of Vienna on "Comprehensively Evaluating Language in Language
-    Models".
+    Online invited talk at the University of Vienna on <i>Comprehensively Evaluating Language in Language
+    Models</i>.
 
 - date: "December 2025"
   body: >-
-    Invited talk at ITU Copenhagen on "Comprehensively Evaluating Language in Language Models".
+    Invited talk at ITU Copenhagen on <i>Comprehensively Evaluating Language in Language Models</i>.
 
 - date: "November 2025"
   body: >-
@@ -83,8 +101,8 @@
 
 - date: "September 2025"
   body: >-
-    Invited talk at Bochum University on "Constructions all the way down: rethinking linguistic
-    generalisation in LLMs".
+    Invited talk at Bochum University on <i>Constructions all the way down: rethinking linguistic
+    generalisation in LLMs</i>.
 
 - date: "September 2025"
   body: >-
@@ -107,7 +125,7 @@
 
 - date: "August 2025"
   body: >-
-    Invited talk at JKU Linz on "Comprehensively Evaluating Language in Language Models".
+    Invited talk at JKU Linz on <i>Comprehensively Evaluating Language in Language Models</i>.
 
 - date: "August 2025"
   body: >-
@@ -129,7 +147,7 @@
 
 - date: "July 2025"
   body: >-
-    Invited talk at TUM Heilbronn on "Comprehensively Evaluating Language in Language Models".
+    Invited talk at TUM Heilbronn on <i>Comprehensively Evaluating Language in Language Models</i>.
 
 - date: "June 2025"
   body: >-
@@ -140,18 +158,18 @@
 
 - date: "May 2025"
   body: >-
-    Invited talk at Copenhagen University on "Constructions all the way down: rethinking linguistic
-    generalisation in LLMs".
+    Invited talk at Copenhagen University on <i>Constructions all the way down: rethinking linguistic
+    generalisation in LLMs</i>.
 
 - date: "May 2025"
   body: >-
-    Invited talks at LMU Munich and Leipzig University on "Understanding Language in Language Models: The Role of
-    Constructions in LM Interpretability".
+    Invited talks at LMU Munich and Leipzig University on <i>Understanding Language in Language Models: The Role of
+    Constructions in LM Interpretability</i>.
 
 - date: "April 2025"
   body: >-
     Invited talks at Stanford University and the University of Nevada at Reno on the topic of
-    "Constructions all the way down: rethinking linguistic generalisation in LLMs".
+    <i>Constructions all the way down: rethinking linguistic generalisation in LLMs</i>.
 
 - date: "March 2025"
   body: >-
@@ -188,7 +206,7 @@
 - date: "September 2024"
   body: >-
     I gave a keynote at <a href="https://konvens-2024.univie.ac.at/">KONVENS 2024</a> on
-    "Constructions all the way down: Rethinking compositionality in LLMs". The slides are available
+    <i>Constructions all the way down: Rethinking compositionality in LLMs</i>. The slides are available
     <a href="/files_top/vienna_talk.pdf">here</a>.
 
 - date: "August 2024"
@@ -199,15 +217,15 @@
 
 - date: "July 2024"
   body: >-
-    On July 3rd, I successfully defended my PhD thesis "Computational Approaches to Construction
-    Grammar and Morphology" and graduated <i>summa cum laude</i> with a Dr.Phil. in Computational
+    On July 3rd, I successfully defended my PhD thesis <i>Computational Approaches to Construction
+    Grammar and Morphology</i> and graduated <i>summa cum laude</i> with a Dr.Phil. in Computational
     Linguistics! A recording of the 15-minute defence talk is available <a
     href="https://www.youtube.com/watch?v=BpujjPe_lYU">here</a>.
 
 - date: "April 2024"
   body: >-
-    Invited talks at NYU, Boston University, MIT, UPenn, CMU, and Cornell on the topic of "Finding
-    the Limits of LLMs with Constructions".
+    Invited talks at NYU, Boston University, MIT, UPenn, CMU, and Cornell on the topic of <i>Finding
+    the Limits of LLMs with Constructions</i>.
 
 - date: "February 2024"
   body: >-
