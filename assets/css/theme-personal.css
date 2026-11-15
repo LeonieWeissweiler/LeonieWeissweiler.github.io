@@ -39,8 +39,11 @@
   --lion-body:        #2f3540;   /* body text */
   --lion-muted:       #6a7280;   /* secondary text, emails */
   --lion-faint:       #97a0ad;   /* metadata, captions */
-  --lion-border:      #e6dccd;   /* dividers, card borders */
-  --lion-bg-tint:     #f1ebe0;   /* subtle background blocks */
-  --lion-bg-page:     #F8F2E8;   /* page background */
+  /* The three warm neutrals move together: lightening the page alone would
+     leave the tinted blocks and borders visibly pinker than the paper under
+     them. Same hue and saturation as before, ~2.5% closer to white. */
+  --lion-border:      #EAE2D5;   /* dividers, card borders */
+  --lion-bg-tint:     #F5F1E9;   /* subtle background blocks */
+  --lion-bg-page:     #FBF7F1;   /* page background */
   --lion-white:       #ffffff;
 }
