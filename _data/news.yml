@@ -6,6 +6,12 @@
 #
 # To add an item, copy a block and paste it at the TOP of the list.
 
+- date: "December 2026"
+  body: >-
+    I've been elected a PI of <a href="https://secai.org/">SECAI</a>, the School of Embedded
+    Composite Artificial Intelligence — a DAAD Zuse School run jointly by TU Dresden and
+    Leipzig University.
+
 - date: "November 2026"
   body: >-
     Invited talk on <i>Computational Typology</i> in the
