@@ -354,7 +354,8 @@ permalink: /
       I am an assistant professor of Natural Language Processing at
       <a href="https://www.uni-leipzig.de/en" target="_blank" rel="noopener">Leipzig University</a>,
       head of the <a href="https://lionlabnlp.github.io/" target="_blank" rel="noopener">LION (Linguistically-Oriented NLP) Lab</a>,
-      and a PI of <a href="https://scads.ai/" target="_blank" rel="noopener">ScaDS.AI</a>.
+      and a PI of <a href="https://scads.ai/" target="_blank" rel="noopener">ScaDS.AI</a>
+      and <a href="https://secai.org/" target="_blank" rel="noopener">SECAI</a>.
       I'm also a liaison professor (Vertrauensdozentin) for the
       <a href="https://www.studienstiftung.de/en/" target="_blank" rel="noopener">German Academic Scholarship Foundation</a>
       (Studienstiftung des deutschen Volkes).
