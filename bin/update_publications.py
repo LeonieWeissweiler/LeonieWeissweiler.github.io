@@ -166,6 +166,32 @@ def norm_title(s):
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
 
+def dedupe(entries):
+    """Collapse rows that are the same paper listed twice on the profile.
+
+    A profile can carry one paper under two records — BLiMPPI appears as both
+    "arXiv preprint arXiv:2610.13607" and "arXiv e-prints, arXiv: 2610.13607".
+    One YAML entry per row then publishes the paper twice, which is what this
+    script did before the check existed.
+
+    The first row wins because the listing is sorted newest-first; later rows
+    only fill in fields the first one left empty.
+    """
+    kept, seen, dropped = [], {}, []
+    for e in entries:
+        key = norm_title(e["title"])
+        first = seen.get(key)
+        if first is not None:
+            for field in ("authors", "venue", "year", "url"):
+                if not first.get(field) and e.get(field):
+                    first[field] = e[field]
+            dropped.append(f"{e['title'][:55]}  ({e.get('venue', '')})")
+            continue
+        seen[key] = e
+        kept.append(e)
+    return kept, dropped
+
+
 def carry_over(entry, prev):
     """Keep what is on file. Returns a note if the listing disagrees on venue.
 
@@ -239,9 +265,16 @@ def main():
               file=sys.stderr)
         return 1
 
+    entries, duplicates = dedupe(entries)
+
     new = [e for e in entries if norm_title(e["title"]) not in existing]
     print(f"{len(entries)} publications on the profile, {len(new)} not yet on file",
           file=sys.stderr)
+    if duplicates:
+        print(f"  {len(duplicates)} duplicate row(s) on the profile, collapsed:",
+              file=sys.stderr)
+        for d in duplicates:
+            print(f"    - {d}", file=sys.stderr)
 
     incomplete, drift, blocked = [], [], None
     for e in entries:

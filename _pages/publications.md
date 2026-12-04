@@ -127,7 +127,39 @@ permalink: /publications/
     <div class="lion-page-rule"></div>
   </div>
 
+  <!-- ── Selected ─────────────────────────────────────────────────
+       Hand-written and hand-curated, newest first. Nothing updates this
+       section: when a paper worth featuring is accepted, add a block here
+       by copying the one below it. -->
   <p class="lion-section-label">Selected Publications</p>
+
+  <div class="pub-entry">
+    <p class="pub-year">2026</p>
+    <div>
+      <p class="pub-title">Language Models Learn Constructional Semantics, Not To Mention Syntax: Investigating LM Understanding of Paired-Focus Constructions</p>
+      <p class="pub-authors">Wesley Scivetti, Ethan Gotlieb Wilcox, Nathan Schneider, Kanishka Misra, <strong>Leonie Weissweiler</strong></p>
+      <p class="pub-venue"><em>30th Conference on Computational Natural Language Learning (CoNLL)</em></p>
+      <div class="pub-links">
+        <a href="https://arxiv.org/pdf/2605.31586" target="_blank" rel="noopener">PDF</a>
+        <button class="pub-toggle" onclick="togglePubAbstract(this)">Abstract ↓</button>
+      </div>
+      <p class="pub-abstract">
+        Grasping the semantics of rare constructions (form-meaning pairings) has been shown to be a
+        challenging problem that has currently only been solved by the largest LLMs. It remains an
+        open question if open-source models have robust constructional understanding, and if so,
+        what learning dynamics underlie the acquisition of this knowledge. Focusing on a set of rare
+        Paired-Focus constructions in English (e.g. "let alone", "much less"), we construct a novel
+        dataset to test their meanings using both scalar adjectival semantics and general world
+        knowledge. Testing a wide range of models differing in parameter count, architecture, and
+        pretraining dataset size, we find that several modestly sized models are sensitive to both
+        the forms and the meanings of Paired-Focus constructions, though models trained on
+        human-scale data fail at all meaning evaluations. Turning to training dynamics for a set of
+        open-checkpoint models, we find that Paired-Focus understanding emerges later in training
+        than Paired-Focus syntactic knowledge, and that learning of Paired-Focus semantics is
+        correlated with gains in some domains of world knowledge.
+      </p>
+    </div>
+  </div>
 
   <div class="pub-entry">
     <p class="pub-year">2025</p>
@@ -284,9 +316,11 @@ permalink: /publications/
   <hr class="lion-divider">
 
   <!-- ── Full list ────────────────────────────────────────────────
-       Generated from _data/publications.yml, which is refreshed from
-       Google Scholar by bin/update_publications.py. Don't hand-edit
-       the data file — edit the Scholar profile instead. -->
+       Generated from _data/publications.yml, refreshed from Google Scholar
+       by bin/update_publications.py. Hand-edits to the data file ARE kept:
+       Scholar's listing gives authors as initials and no link at all, so new
+       entries have to be completed by hand, and the script only ever adds
+       papers it has not seen before. -->
   <p class="lion-section-label">All Publications</p>
 
   <div class="lion-prose" style="margin-bottom: 2.5rem;">
